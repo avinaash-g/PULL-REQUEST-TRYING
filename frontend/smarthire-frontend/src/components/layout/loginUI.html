@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | SmartHire AI</title>
+    <style>
+        /* --- BRAND COLORS & VARIABLES --- */
+        :root {
+            --brand-navy: #002D72;      /* From your logo text */
+            --brand-cyan: #00A3E0;      /* From your logo "AI" */
+            --bg-body: #f4f7f9;
+            --bg-header: #ffffff;
+            --card-bg: #ffffff;
+            --text-primary: #002D72;
+            --text-secondary: #5a7184;
+            --input-border: #d1d9e2;
+            --shadow: 0 10px 30px rgba(0, 45, 114, 0.1);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* --- DARK MODE VARIABLES --- */
+        [data-theme="dark"] {
+            --bg-body: #0b1120;
+            --bg-header: #151f33;
+            --card-bg: #1e293b;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --input-border: #334155;
+            --shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        /* --- BASE STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            transition: var(--transition);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- HEADER --- */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 4rem;
+            background-color: var(--bg-header);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+
+        .logo-box {
+            display: flex;
+            align-items: center;
+        }
+
+        /* LARGE LOGO STYLING */
+        .logo-img {
+            height: 80px; /* Increased height as requested */
+            width: auto;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+
+        .logo-img:hover {
+            transform: scale(1.03);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+
+        .nav-menu a:hover {
+            color: var(--brand-cyan);
+        }
+
+        /* THEME TOGGLE */
+        .theme-switch {
+            background: var(--bg-body);
+            border: 2px solid var(--input-border);
+            color: var(--text-primary);
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .theme-switch:hover {
+            border-color: var(--brand-cyan);
+            background: white;
+        }
+
+        /* --- LOGIN CARD --- */
+        .main-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .login-card {
+            background-color: var(--card-bg);
+            width: 100%;
+            max-width: 460px;
+            padding: 3rem;
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+            border-top: 8px solid var(--brand-navy); /* Brand color accent */
+            transition: var(--transition);
+        }
+
+        .login-card h2 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            text-align: center;
+            font-weight: 800;
+        }
+
+        .login-card p.subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+            font-size: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.6rem;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            border-radius: 12px;
+            border: 2px solid var(--input-border);
+            background-color: transparent;
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: var(--transition);
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: var(--brand-cyan);
+            box-shadow: 0 0 0 4px rgba(0, 163, 224, 0.15);
+        }
+
+        /* LOGIN BUTTON */
+        .btn-login {
+            width: 100%;
+            padding: 1.1rem;
+            background-color: var(--brand-navy);
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 1rem;
+            box-shadow: 0 4px 12px rgba(0, 45, 114, 0.2);
+        }
+
+        .btn-login:hover {
+            background-color: var(--brand-cyan);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 163, 224, 0.3);
+        }
+
+        .btn-login:active {
+            transform: translateY(-1px);
+        }
+
+        .footer-text {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .footer-text a {
+            color: var(--brand-cyan);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .header { padding: 1rem 1.5rem; }
+            .nav-menu { display: none; }
+            .logo-img { height: 60px; }
+            .login-card { padding: 2rem; }
+        }
+
+        .span
+        {
+         color: #00A3E0;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo-box">
+            <h3>SmartHire<span class="span">AI</span></h3>
+        </div>
+
+        <div class="header-right">
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#">Solutions</a></li>
+                    <li><a href="#">Pricing</a></li>
+                    <li><a href="#">Support</a></li>
+                </ul>
+            </nav>
+            
+            <button class="theme-switch" id="themeBtn" title="Toggle Light/Dark Mode">
+                <svg id="themeIcon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path id="themePath" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="login-card">
+            <h2>Welcome Back</h2>
+            <p class="subtitle">Enter your details to access your recruitment portal</p>
+
+            <form>
+                <div class="form-group">
+                    <label for="email">Work Email</label>
+                    <input type="email" id="email" placeholder="e.g. avinaash@smarthire.ai" required>
+                </div>
+
+                <div class="form-group">
+                    <div style="display: flex; justify-content: space-between;">
+                        <label for="password">Password</label>
+                        <a href="#" style="font-size: 0.8rem; color: var(--brand-cyan); text-decoration: none; font-weight: 600;">Forgot Password?</a>
+                    </div>
+                    <input type="password" id="password" placeholder="••••••••" required>
+                </div>
+
+                <button type="submit" class="btn-login">Sign In to Dashboard</button>
+            </form>
+
+            <p class="footer-text">
+                Don't have an account? <a href="#">Request a Demo</a>
+            </p>
+        </div>
+    </main>
+
+    <script>
+        const themeBtn = document.getElementById('themeBtn');
+        const themePath = document.getElementById('themePath');
+        const body = document.body;
+
+        // Theme Toggle Logic
+        themeBtn.addEventListener('click', () => {
+            const isDark = body.getAttribute('data-theme') === 'dark';
+            
+            if (isDark) {
+                body.removeAttribute('data-theme');
+                // Set to Moon icon
+                themePath.setAttribute('d', 'M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z');
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                // Set to Sun icon
+                themePath.setAttribute('d', 'M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z');
+            }
+        });
+    </script>
+</body>
+</html>

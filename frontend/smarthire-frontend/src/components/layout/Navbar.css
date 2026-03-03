@@ -1,0 +1,56 @@
+.navbar {
+  width: 100%;
+  height: 70px;
+  background-color: #ffffff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  
+  /* These three lines ensure it stays within bounds */
+  padding: 0 5%; 
+  box-sizing: border-box; 
+  left: 0;
+  right: 0; 
+  
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  position: fixed;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar-logo {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.navbar-logo span {
+  color: #2563eb; /* Matches your Login button blue */
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 20px; 
+}
+
+.navbar-links a {
+  text-decoration: none;
+  color: #475569;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.navbar-links a:hover {
+  color: #2563eb;
+}
+
+.nav-btn {
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+}
